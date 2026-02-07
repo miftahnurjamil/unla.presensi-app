@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Dosen - Sistem Kehadiran</title>
+    <link rel="stylesheet" href="/soa-kehadiran-php/public/css/style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="navbar">
+        <h2>Sistem Kehadiran Mahasiswa</h2>
+        <div class="navbar-right">
+          <span id="userInfo"></span>
+          <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+      </nav>
+
+      <div class="content">
+        <aside class="sidebar">
+          <h3>Matakuliah</h3>
+          <ul id="courseList"></ul>
+        </aside>
+
+        <main class="main-content">
+          <div id="lecturerDashboard">
+            <h2>Dashboard Dosen</h2>
+
+            <div class="section">
+              <h3>Pilih Matakuliah</h3>
+              <select id="courseSelect">
+                <option value="">-- Pilih Matakuliah --</option>
+              </select>
+            </div>
+
+            <div id="sessionControl" style="display: none">
+              <div class="section">
+                <h3>Kontrol Sesi</h3>
+                <button onclick="startSession()" class="btn-primary">
+                  Mulai Sesi
+                </button>
+                <button
+                  onclick="endSession()"
+                  class="btn-danger"
+                  style="display: none"
+                  id="endSessionBtn"
+                >
+                  Akhiri Sesi
+                </button>
+              </div>
+
+              <div class="section">
+                <h3>Scanner QR-Code</h3>
+                <video
+                  id="qrVideo"
+                  width="300"
+                  height="300"
+                  style="border: 1px solid #ccc"
+                ></video>
+                <p id="scanResult"></p>
+              </div>
+
+              <div class="section">
+                <h3>Daftar Kehadiran</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>NPM</th>
+                      <th>Nama</th>
+                      <th>Waktu Scan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attendanceTable">
+                    <tr>
+                      <td colspan="4">Belum ada data</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="alert" class="alert"></div>
+    <script src="/soa-kehadiran-php/public/js/utils.js"></script>
+    <script src="/soa-kehadiran-php/public/js/lecturer.js"></script>
+  </body>
+</html>

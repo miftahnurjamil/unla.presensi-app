@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Mahasiswa - Sistem Kehadiran</title>
+    <link rel="stylesheet" href="/soa-kehadiran-php/public/css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <nav class="navbar">
+        <h2>Sistem Kehadiran Mahasiswa</h2>
+        <div class="navbar-right">
+          <span id="userInfo"></span>
+          <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+      </nav>
+
+      <div class="content">
+        <main class="main-content full-width">
+          <div id="studentDashboard">
+            <h2>Dashboard Mahasiswa</h2>
+
+            <div class="section">
+              <h3>Profil Anda</h3>
+              <div class="profile-card">
+                <div class="profile-info">
+                  <p><strong>Nama:</strong> <span id="studentName"></span></p>
+                  <p><strong>NPM:</strong> <span id="studentNPM"></span></p>
+                  <p><strong>Email:</strong> <span id="studentEmail"></span></p>
+                </div>
+                <div class="qr-code">
+                  <h4>QR Code Anda</h4>
+                  <canvas id="qrCanvas"></canvas>
+                  <p>Tunjukkan QR Code ini kepada dosen saat absen</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3>Matakuliah Saya</h3>
+              <div id="coursesList"></div>
+            </div>
+
+            <div class="section">
+              <h3>Riwayat Kehadiran</h3>
+              <div id="attendanceHistory"></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="alert" class="alert"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/soa-kehadiran-php/public/js/utils.js"></script>
+    <script src="/soa-kehadiran-php/public/js/student.js"></script>
+  </body>
+</html>
